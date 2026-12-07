@@ -17,8 +17,22 @@ const { title, description, category, pubDate, author = '최종학 | Kyle Choi',
 const dateStr = pubDate
   ? new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' }).format(pubDate)
   : '';
+// geo: BlogPosting 구조화 데이터 — 화면에 보이는 값(제목·설명·날짜·저자·히어로)만 그대로. insight 채널 글만.
+const site = Astro.site ?? Astro.url;
+const pageUrl = new URL(Astro.url.pathname, site).toString();
+const jsonLd = channel === 'insight' && pubDate ? {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  ...(description ? { description } : {}),
+  datePublished: pubDate.toISOString(),
+  author: { '@type': 'Person', name: author },
+  ...(heroImage ? { image: new URL(heroImage.src, site).toString() } : {}),
+  mainEntityOfPage: pageUrl,
+  inLanguage: 'ko',
+} : undefined;
 ---
-<BaseLayout title={`${title} — Kyle Choi Notes`} description={description} channel={channel} ogImage={heroImage?.src}>
+<BaseLayout title={`${title} — Kyle Choi Notes`} description={description} channel={channel} ogImage={heroImage?.src} jsonLd={jsonLd}>
   <Header slot="header" />
   <article class="article">
     <header class="article-head container">

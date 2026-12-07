@@ -1,0 +1,8 @@
+# 최종학 | Kyle Choi
+> 비개발자를 위한 AI 교육 설계자의 블로그. AI 트렌드, 주간 시대통찰, 교육 글을 한국어로 정리합니다.
+
+## 주요 섹션
+- [AI 트렌드](https://kylechoi.com/ai-trend/): 주 2회, 최신 AI 소식과 실전 팁
+- [AI 시대통찰](https://kylechoi.com/insight/): 주간 시대통찰
+- [교육](https://kylechoi.com/education/): 사고력·학습 글
+- [소개](https://kylechoi.com/about/)
