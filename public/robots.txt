@@ -1,3 +1,5 @@
+# Note (RFC 9309): a crawler that matches a named User-agent group below ignores the '*' group.
+# Any future Allow/Disallow rule added to '*' must also be added to each named group.
 User-agent: OAI-SearchBot
 Allow: /
 
