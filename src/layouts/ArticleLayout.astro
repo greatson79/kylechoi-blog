@@ -17,10 +17,10 @@ const { title, description, category, pubDate, author = '최종학 | Kyle Choi',
 const dateStr = pubDate
   ? new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' }).format(pubDate)
   : '';
-// geo: BlogPosting 구조화 데이터 — 화면에 보이는 값(제목·설명·날짜·저자·히어로)만 그대로. insight 채널 글만.
+// geo: BlogPosting 구조화 데이터 — 화면에 보이는 값(제목·설명·날짜·저자·히어로)만 그대로. 모든 아티클(시대분석·AI트렌드·목회·교육).
 const site = Astro.site ?? Astro.url;
 const pageUrl = new URL(Astro.url.pathname, site).toString();
-const jsonLd = channel === 'insight' && pubDate ? {
+const jsonLd = pubDate ? {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: title,
