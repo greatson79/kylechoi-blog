@@ -114,7 +114,7 @@ function esc(s) {
 }
 
 const KO_DATE = (d) =>
-  `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`;
+  new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric' }).format(d);
 
 // ── 반응형 이메일 HTML 렌더(완전한 문서 + 뷰포트 + 미디어쿼리 + 유동 max-width) ──
 // 전략: 인라인 스타일=기본값(스타일 태그 미지원 클라이언트 대비), <style> 미디어쿼리=모바일 향상,

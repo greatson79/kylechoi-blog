@@ -1,4 +1,5 @@
 ---
+import { koDate } from '../../lib/date';
 // 글 카드 — 깨끗한 그리드용. 카테고리·제목·요약·날짜.
 interface Props {
   href: string;
@@ -9,9 +10,7 @@ interface Props {
   heroImage?: { src: string; alt: string };
 }
 const { href, title, description, category, pubDate, heroImage } = Astro.props;
-const dateStr = pubDate
-  ? new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' }).format(pubDate)
-  : '';
+const dateStr = koDate(pubDate);
 ---
 <a class="card" href={href}>
   {heroImage && (
