@@ -4,6 +4,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/nav/Header.astro';
 import Footer from '../components/nav/Footer.astro';
 import ArticleCard from '../components/article/ArticleCard.astro';
+import ProfileLinks from '../components/about/ProfileLinks.astro';
+import { PERSON_JSON_LD } from '../lib/person';
 import { getCollection } from 'astro:content';
 
 // Ministry 섹션 = category='ministry'(설교·묵상 통합). 교육은 /education 별도.
@@ -32,7 +34,7 @@ const categories = [
 ];
 
 ---
-<BaseLayout title="Kyle Choi Notes — Faith · AI · Learning" description="두려움도 맹신도 없이, 분별 있게. AI를 일과 삶에 적용하는 법을 직접 만들고, 검증하고, 나눕니다 — 목회·교육·AI트렌드·시대분석.">
+<BaseLayout title="Kyle Choi Notes — Faith · AI · Learning" description="두려움도 맹신도 없이, 분별 있게. AI를 일과 삶에 적용하는 법을 직접 만들고, 검증하고, 나눕니다 — 목회·교육·AI트렌드·시대분석." jsonLd={PERSON_JSON_LD}>
   <Header slot="header" />
 
   <!-- 히어로 — tammura 스타일: 화이트 미니멀·타이포 중심·이미지 없음. 배경 워터마크 직함 + 'Hello / I am Kyle Choi'(블루 그라디언트) + 1인칭 lede + pill CTA. -->
@@ -135,6 +137,7 @@ const categories = [
         <h2>AI를 일과 삶에<br />적용하는 법을 만듭니다</h2>
         <p class="teaser-lede">여러 AI가 한 조직처럼 협업하고 제가 마지막에 검증·승인합니다. 신학에서 익힌 분별이 기술에 방향을 줍니다.</p>
         <a class="btn btn-ghost" href="/about/">소개 보기 →</a>
+        <ProfileLinks />
       </div>
       <figure class="teaser-photo">
         <picture>

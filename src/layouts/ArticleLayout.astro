@@ -3,6 +3,7 @@
 import BaseLayout from './BaseLayout.astro';
 import Header from '../components/nav/Header.astro';
 import Footer from '../components/nav/Footer.astro';
+import { PERSON } from '../lib/person';
 
 interface Props {
   title: string;
@@ -26,7 +27,8 @@ const jsonLd = pubDate ? {
   headline: title,
   ...(description ? { description } : {}),
   datePublished: pubDate.toISOString(),
-  author: { '@type': 'Person', name: author },
+  // 본인 글은 저자 개체(@id)를 가리킨다. 다른 필자 이름이 들어온 글은 그 이름 그대로 둔다.
+  author: author === '최종학 | Kyle Choi' ? PERSON : { '@type': 'Person', name: author },
   ...(heroImage ? { image: new URL(heroImage.src, site).toString() } : {}),
   mainEntityOfPage: pageUrl,
   inLanguage: 'ko',

@@ -2,6 +2,7 @@
 // §B 대표 소개 — 최종학(Kyle Choi). 헤드샷 + 정본 약력(About_소개_작성가이드 최종 반영).
 // ★보이스: AI 교육자 전면. '담임목사'는 배경 직함에 1회(깊이 주는 독특 이력)만 — 반복 절제.
 // ★직함 재배치만(신규 사실 0): AI 전면 / 목회 배경 끝에 은은히 1회.
+import ProfileLinks from './ProfileLinks.astro';
 const founder = {
   name: '최종학',
   enName: 'Kyle Choi',
@@ -42,6 +43,7 @@ const founder = {
 
       <blockquote>{founder.vision}</blockquote>
       <p class="contact"><a href={`mailto:${founder.email}`}>{founder.email}</a></p>
+      <ProfileLinks />
     </div>
   </div>
 </section>

@@ -1,0 +1,11 @@
+---
+// 본인 공개 프로필 링크 — 값 정본은 lib/person.ts.
+import { PROFILES } from '../../lib/person';
+---
+<p class="profile-links">{PROFILES.map((p) => <a href={p.href} rel="me noopener">{p.label}</a>)}</p>
+
+<style>
+  .profile-links { display: flex; flex-wrap: wrap; gap: 1.2rem; margin-top: 1rem; font-size: 0.9rem; font-weight: 600; }
+  .profile-links a { color: var(--accent-ink); }
+  .profile-links a:hover { text-decoration: underline; }
+</style>
